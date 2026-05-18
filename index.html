@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal AI Document Scanner</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; text-align: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
+        input[type="file"] { margin: 20px 0; }
+        button { background-color: #2ea44f; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background-color: #2c974b; }
+        #result { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Universal AI Document Scanner</h2>
+        <p>अपना दस्तावेज़, आधार कार्ड या फोटो अपलोड करें</p>
+        <input type="file" id="fileInput" accept="image/*">
+        <br>
+        <button onclick="uploadFile()">स्कैन और प्रोसेस करें</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const resultDiv = document.getElementById('result');
+            if (fileInput.files.length === 0) {
+                resultDiv.style.color = "red";
+                resultDiv.innerText = "कृपया पहले एक फाइल चुनें।";
+                return;
+            }
+            resultDiv.style.color = "orange";
+            resultDiv.innerText = "AI स्कैनिंग चालू है... कृपया थोड़ा इंतज़ार करें...";
+        }
+    </script>
+</body>
+</html>
